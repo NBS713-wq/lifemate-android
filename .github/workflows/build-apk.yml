@@ -21,10 +21,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install dependencies & sync Capacitor
+      - name: Prepare Android project
         run: |
           npm ci || npm install
-          npx cap sync android
+          mkdir -p android/app/src/main/assets
+          if [ ! -f android/capacitor.settings.gradle ]; then
+            npx cap sync android || true
+          fi
 
       - name: Build Debug APK
         run: |
